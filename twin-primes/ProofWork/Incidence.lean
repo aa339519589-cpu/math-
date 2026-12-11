@@ -1,3 +1,4 @@
+import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
@@ -79,5 +80,39 @@ theorem ready_mono {xs : List ℝ} {a b c d s z : ℝ} (hz : 0 ≤ z)
     obtain ⟨hv, hl, hc, ht⟩ := h
     have hmin : min v (c-z) ≤ min v c := min_le_min le_rfl (by linarith)
     exact ⟨hv, by linarith, by linarith, ih ht⟩
+
+/-- The precise part of recursive dense divisibility needed in exponent form. -/
+def DenseSplit (w : ℝ) (xs : List ℝ) : Prop :=
+  ∀ z : ℝ, 0 ≤ z → z ≤ xs.sum →
+    ∃ l r : List ℝ, xs.Perm (l ++ r) ∧ z - w ≤ l.sum ∧ l.sum ≤ z
+
+def DenseBoth (w : ℝ) (xs : List ℝ) : Prop :=
+  ∀ z : ℝ, 0 ≤ z → z ≤ xs.sum →
+    ∃ l r : List ℝ, xs.Perm (l ++ r) ∧ z - w ≤ l.sum ∧ l.sum ≤ z ∧
+      DenseSplit w l ∧ DenseSplit w r
+
+/-- Fixed loads can be allocated in advance. Only the residual list needs
+the (1,1) clause of strong triple dense divisibility. -/
+theorem reserve_windows {xs : List ℝ} {R U D δ η w a b c e t : ℝ}
+    (ht : a + b + c + e + xs.sum = t)
+    (hη : 0 < η) (hw : 0 ≤ w) (hd : η + w < δ)
+    (ha : a ≤ D - 3*η - 2*w) (hb : b ≤ R - η - (D - 3*η))
+    (hc : c ≤ U - η) (he : e ≤ t - (R - η) - (U - η))
+    (h : DenseBoth w xs) :
+    ∃ i j k l : List ℝ, xs.Perm ((i ++ j) ++ (k ++ l)) ∧
+      R - δ < a+b+(i++j).sum ∧ a+b+(i++j).sum < R ∧
+      U - δ < c+k.sum ∧ c+k.sum < U ∧
+      D + 2*(a+b+(i++j).sum-R) - δ < a+i.sum ∧
+      a+i.sum < D + 2*(a+b+(i++j).sum-R) := by
+  obtain ⟨L, M, hp, hl, hu, hL, hM⟩ :=
+    h (R - η - a - b) (by linarith) (by linarith)
+  have hsum := hp.sum_eq
+  rw [List.sum_append] at hsum
+  obtain ⟨i,j,hi,h1,h2⟩ :=
+    hL (D - 3*η - 2*(R - η - a - b - L.sum) - a) (by linarith) (by linarith)
+  obtain ⟨k,l,hk,h3,h4⟩ := hM (U - η - c) (by linarith) (by linarith)
+  refine ⟨i, j, k, l, hp.trans (hi.append hk), ?_⟩
+  rw [← hi.sum_eq]
+  exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩
 
 end IncidencePacking

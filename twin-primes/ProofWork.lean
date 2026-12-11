@@ -1,5 +1,9 @@
 import ProofWork.Sieve
 import ProofWork.Incidence
+import ProofWork.Cubic
+import ProofWork.Parity
+import ProofWork.Weights
 
 #print axioms IncidencePacking.incidence_windows
 #print axioms IncidencePacking.ready_mono
+#print axioms IncidencePacking.reserve_windows
