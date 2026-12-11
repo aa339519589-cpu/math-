@@ -168,9 +168,72 @@ theorem rough_identity {X z : ℕ} (hz : z ≤ X) (hB : 2 * X + 2 < z ^ 3) :
     exact le_antisymm (nonpos_of_mul_nonpos_left hcomp (sub_pos.mpr hc))
       (parity_nonneg (by omega))
 
+
+/-- Triple almost-primes are counted with multiplicity in Ω, not
+multiplicity in the outer count. -/
+def triples (X z : ℕ) : Finset ℕ :=
+  (candidates X z).filter fun p => cardFactors (p+2) = 3
+
+theorem rough_cardFactors_lt {z n k : ℕ} (h : z ≤ n.minFac)
+    (hn : n ≠ 0) (hB : n < z ^ k) : cardFactors n < k := by
+  have hz : 0 < z := by
+    by_contra! h0
+    have hx : z = 0 := by omega
+    cases k with
+    | zero => simp at hB; omega
+    | succ k => simp [hx] at hB
+  have hpow : z ^ cardFactors n ≤ n := by
+    have e := List.pow_length_le_prod n.primeFactorsList z (by
+      intro q hq
+      obtain ⟨hpr, hdvd⟩ := (Nat.mem_primeFactorsList hn).mp hq
+      exact h.trans (Nat.minFac_le_of_dvd hpr.two_le hdvd))
+    rw [Nat.prod_primeFactorsList hn] at e
+    exact e
+  by_contra! hbad
+  exact not_le.mpr hB ((Nat.pow_le_pow_right hz hbad).trans hpow)
+
+/-- The terms counted by Ω = 2 or 4 cancel exactly. -/
+theorem triple_identity {X z : ℕ} (hz : z ≤ X) (hB : 2 * X + 2 < z ^ 5) :
+    ((candidates X z).card : ℝ) - (∑ p ∈ candidates X z, signL (p+2)) =
+      2 * (twins X).card + 2 * (triples X z).card := by
+  rw [← candidates_twins hz, triples, ← sum_boole, ← sum_boole, mul_sum, mul_sum,
+    ← sum_add_distrib]
+  rw [show ((candidates X z).card : ℝ) = ∑ _p ∈ candidates X z, (1 : ℝ) by simp,
+    ← sum_sub_distrib]
+  refine sum_congr rfl fun p hp => ?_
+  obtain ⟨hi, _, hmin⟩ := mem_filter.mp hp
+  have hhi := (mem_Ioc.mp hi).2
+  have hlt := rough_cardFactors_lt hmin (by omega)
+    (lt_of_le_of_lt (show p + 2 ≤ 2 * X + 2 by omega) hB)
+  have hpos : 0 < cardFactors (p+2) := cardFactors_pos_iff_one_lt.mpr (by omega)
+  rw [signL, liouville_apply (by omega)]
+  by_cases ht : (p+2).Prime
+  · norm_num [ht, cardFactors_apply_prime ht]
+  · have hone : cardFactors (p+2) ≠ 1 := mt cardFactors_eq_one_iff_prime.mp ht
+    have hcases : cardFactors (p+2) = 2 ∨ cardFactors (p+2) = 3 ∨ cardFactors (p+2) = 4 :=
+      by omega
+    rcases hcases with h | h | h <;> norm_num [ht, h]
+
+/-- Split the target into an unsigned switching estimate and a one-sided
+bound on the Liouville bias at the same sieve cutoff. -/
+theorem twin_of_switched_gap
+    (gap : ∀ N : ℕ, ∃ X z : ℕ, ∃ b : ℝ, N ≤ X ∧ z ≤ X ∧ 2 * X + 2 < z ^ 5 ∧
+      b ≤ ((candidates X z).card : ℝ) - 2 * (triples X z).card ∧
+      (∑ p ∈ candidates X z, signL (p+2)) < b) :
+    ∀ N : ℕ, ∃ p > N, p.Prime ∧ (p+2).Prime := by
+  intro N
+  obtain ⟨X, z, b, hx, hz, hB, hb, hs⟩ := gap N
+  have hpos : 0 < ((twins X).card : ℝ) := by
+    linarith only [hb, hs, triple_identity hz hB]
+  obtain ⟨p, hp⟩ := card_pos.mp (show 0 < (twins X).card by exact_mod_cast hpos)
+  obtain ⟨hi, hp', ht⟩ := mem_filter.mp hp
+  exact ⟨p, lt_of_le_of_lt hx (mem_Ioc.mp hi).1, hp', ht⟩
+
 #print axioms TwinSieve.moment_bound
 #print axioms TwinSieve.twin_of_moment_gap
 #print axioms TwinSieve.rough_identity
+#print axioms TwinSieve.triple_identity
+#print axioms TwinSieve.twin_of_switched_gap
 
 end
 
