@@ -1,0 +1,10 @@
+N 16384 theta 531/1000 floor(10^12 score) 996820468500 over_one False
+N 16384 theta 1063/2000 floor(10^12 score) 998085310314 over_one False
+N 16384 theta 133/250 floor(10^12 score) 999271785837 over_one False
+N 16384 theta 2129/4000 floor(10^12 score) 999819765994 over_one False
+N 16384 theta 213/400 floor(10^12 score) 1000364099928 over_one True
+N 16384 theta 2131/4000 floor(10^12 score) 1000887917478 over_one True
+N 16384 theta 533/1000 floor(10^12 score) 1001384666210 over_one True
+N 16384 theta 1067/2000 floor(10^12 score) 1002319394166 over_one True
+N 16384 theta 10673/20000 floor(10^12 score) 1002597387696 over_one True
+N 16384 theta 267/500 floor(10^12 score) 1003195827927 over_one True

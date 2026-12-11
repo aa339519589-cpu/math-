@@ -37,7 +37,7 @@ $$
 若测试子空间为零，不等式平凡。将前缀不等式分别乘以 $w_h-w_{h+1}$ 并相加，其中 $w_j=\delta_j^{-1}-1$，$w_{m+1}=0$。逐层采用
 $\|v+e\|^2\ge (1-\delta)\|v\|^2-(\delta^{-1}-1)\|e\|^2$，它等价于 $\|\delta v+e\|^2\ge0$。再用各层正交性即得 (1)。
 
-[Lean 文件](../ProofWork/Weights.lean) 验证了两维 Gram 推论和最后的标量平方不等式，定理名为 ErasedTail.paired_cost、ErasedTail.retained_score。两者的公理依赖均是 propext、Classical.choice、Quot.sound。上述多层求和及算术接口尚未形式化。
+[单层 Lean 文件](../ProofWork/Weights.lean) 验证了两维 Gram 推论和最后的标量平方不等式，定理名为 ErasedTail.paired_cost、ErasedTail.retained_score。[多层 Lean 文件](../ProofWork/WeightLayers.lean) 的 ErasedTail.layered_score 验证了从前缀 Gram 条件、各层 Gram 条件和单调权到多层求和下界的推导。这里选取的首个 Gram 向量是前缀误差的正交投影，其内积与平方范数相等，避免了除以零范数。三条定理的公理依赖均是 propext、Classical.choice、Quot.sound。Hilbert 投影的实现和算术接口尚未形式化。
 
 若只采用直接 Cauchy 不等式，代价系数为 1。这里的 $1-z$ 只依赖内层的辅助上界。单层情形在给定两个 Gram 条件下已最优，取 $q=(1-z)U$ 和 $c^2=q$ 即同时达到两个行列式限制。
 
@@ -112,6 +112,7 @@ $$
 OPENBLAS_NUM_THREADS=1 python experiments/weights_scan.py > certificates/weights_radial.jsonl
 OPENBLAS_NUM_THREADS=1 python experiments/weights_layers.py --mode caps --n 1536 --R .284 --theta .531 .532 .533 .53365 --X .259 --count 18 --iterations 7 > certificates/weights_layers.jsonl
 lake env lean ProofWork/Weights.lean
+lake env lean ProofWork/WeightLayers.lean
 ~~~
 
 数值程序使用六点 Gauss 求积、逐格半径逼近、幂和矩阵特征截断、双精度 FFT 和 Krylov 方法。数值特征值与候选向量再代入值的差只能发现部分不稳定情形。另一次直接以 $u=t$ 为基的试验中，特征值为 $1.0124$ 而再代入只有 $0.9609$，该结果已排除。所有列出的参数仍需正向区间卷积和误差控制才能作为证明材料。本文没有证明最优性，也没有验证 176 预印本的全部数值步骤。

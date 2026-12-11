@@ -3,6 +3,7 @@ import ProofWork.Incidence
 import ProofWork.Cubic
 import ProofWork.Parity
 import ProofWork.Weights
+import ProofWork.WeightLayers
 
 #print axioms IncidencePacking.incidence_windows
 #print axioms IncidencePacking.ready_mono

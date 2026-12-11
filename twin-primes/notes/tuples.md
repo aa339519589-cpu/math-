@@ -235,10 +235,9 @@ $V_n>M_n$ whenever $n\ge2$ and $2M_n^2/n<(1+M_n/n)^2$.
 
 This is a gain for a particular functional. A radius twice as large is
 motivated by the difference between ordinary and prime-weighted sieve
-supports. This calculation does not supply the arithmetic transfer
-for any particular weights. Even a transfer by the classical
-Bombieri–Vinogradov normalization would require a score above four,
-and the demonstrated gain does not meet that target.
+supports. Section 5 gives the classical Bombieri–Vinogradov transfer.
+For $n=37$ it cannot yield a prime-gap bound by itself, since
+$V_{37}\le M_{38}\le 38\log(38)/37<4$.
 
 **Proof.** On $\Delta_n$ let $A_n=\sum E_i^* E_i$. This is a bounded,
 positive semidefinite self-adjoint operator, with norm $M_n$. The
@@ -313,3 +312,104 @@ term multiplied by a geometric tail factor. Monotonicity in $U$ now
 proves the claimed strict inequality.
 
     python3 experiments/tuples_radius.py
+
+## 5. Transferring the enlarged-support criterion
+
+**Proposition.** Let $A=\{h_1<\cdots<h_k\}$ be admissible, $k\ge2$,
+and let $\mathcal B$ consist of pairs $i<j$ with $h_j-h_i>H$.
+Suppose $F$ on the radius-one simplex and $G_{ij}$ on the radius-two
+simplex are real square-integrable and satisfy
+$$
+ E_i E_j F=E_i E_j G_{ij}\quad ((i,j)\in\mathcal B),\qquad
+ J_k(F)>4\left(I(F)+\sum_{\mathcal B} I(G_{ij})\right).
+ \tag{4}
+$$
+Then infinitely many consecutive prime gaps are at most $H$.
+In particular $V_{k-1}>4$ would suffice when there is exactly one
+bad pair.
+
+**Proof.** Dilate all profiles towards the origin by the same factor
+slightly below one. This preserves the erasure identities and the
+strict inequality by continuity. Approximate the profiles by averages
+on a common fine Cartesian grid in the positive orthant, preserving
+the strict radii. Integrating out two coordinates then gives the grid
+average of the corresponding erasure, so all identities persist.
+Replace each interval indicator by the same choice, per interval,
+of a smooth bump supported inside the interval with the same integral.
+This preserves the identities again. The finite tensor approximants
+can be made arbitrarily close in $L^2$, and all erasures are bounded
+on the fixed box. Thus (4) persists, and each summand has its entire
+rectangular support inside the required strict radius.
+
+For such a profile $Q$ let
+$$
+ B_Q(t)=\int_{u_i\ge t_i\ (\forall i)} Q(u)\,du,\qquad
+ S_Q(a)=\sum_{d_i\mid a+h_i\ (\forall i)}
+          \left(\prod_i\mu(d_i)\right)
+          B_Q(4\log_X d_1,\ldots,4\log_X d_k).
+$$
+If $a+h_i$ and $a+h_j$ are prime for $a\in[X,2X]$ with large $X$,
+the corresponding divisor coordinates must be 1 in any contributing
+summand. Hence $S_F(a)=S_{G_{ij}}(a)$ exactly, by the erasure identity.
+In the absence of a close prime pair among these shifts, Section 2 gives
+$$
+ \left(\sum_i P_i(a)-1\right) S_F(a)^2
+ \le \sum_{\mathcal B} S_{G_{ij}}(a)^2.
+$$
+
+Use the notation of [Polymath8b, §§2–3](https://arxiv.org/abs/1407.4897),
+$W=\prod_{p\le\log\log\log X}p$, $B=\varphi(W)\log X/W$.
+Sum over $a\in[X,2X]$ in a class modulo $W$ avoiding divisibility of
+all shifts by primes dividing $W$, available by admissibility and CRT.
+With $L=4^k B^{-k}X/W$, Theorem 3.6(i) gives
+$\sum_a S_Q(a)^2/L=I(Q)+o(1)$ for every profile above. Each
+tensor primitive has sum of upper supports in base-$X$ logs strictly
+below $1/2$, so pairwise products meet that theorem's range. Changing
+variables in the mixed derivative gives the factor $4^k$.
+Theorems 2.3 and 3.5(i) applied to $F$ give
+$$
+ \sum_a P_i(a) S_F(a)^2/L=\tfrac14\|E_i F\|^2+o(1).
+$$
+Indeed the products after removing coordinate $i$ have support sum
+strictly below $1/2$ since $F$ itself has range below $1/4$. A single
+fixed distribution exponent below $1/2$ suffices for this finite
+collection. The prime log weight can be divided by $\log X$ with
+relative error $o(1)$ on this interval. The main term is
+$4^{k-1}B^{1-k}X/(\varphi(W)\log X)$ times the indicated integral.
+Summing contradicts (4) for every sufficiently large $X$ if there is
+no close pair. A close pair encloses a consecutive gap no larger than
+its separation. This proves the proposition.
+
+For fixed $F$ the best cost for each correction in (4) is the explicit
+fiberwise minimum in Section 3 with $S=2$. This reduces the search to
+one function with a sum of negative double-erasure terms. For symmetric
+$F$ each cost is identical, explaining the role of $B_H(k)$ in this
+particular search. With $k=38$ the simple upper bound in Section 4
+forces a change to a stronger distribution theorem or another
+criterion before this approach can improve the target 174.
+
+## 6. Simultaneous zero penalties at arbitrary dimension
+
+The compression argument also works when arbitrarily many shifts are
+allowed. Let $q$ be the maximum size of a subset of $A$ of diameter at
+most $H$. If $E_iE_jF=0$ for every pair at distance greater than $H$,
+then
+$$
+ J_k(F)\le M_q I(F).
+$$
+Indeed assign the ordered shifts cyclic colors $1,\ldots,q$.
+Two indices of a common color are at distance greater than $H$ in
+shift values, or else at least $q+1$ shifts would fit. For a color
+class of size $b>1$, view its profiles on the fiber simplex of radius
+$r$ in the cube $[0,r]^b$. The commuting projections averaging each
+of these coordinates have mutually orthogonal images **on such a
+profile**, since their pairwise products kill it. Thus
+$\sum_{i\ {\rm in\ class}}\|E_i f\|^2\le r\|f\|^2$ by Pythagoras.
+The same finite-mesh dilation as in Section 3 replaces the whole
+class by one coordinate. Its fixed isometry commutes with every
+remaining double erasure, preserving the required zeros. Rescale
+the enlarged support back to radius one, losing at most the factor
+$1+1/N$ in the quotient. After at most $q$ operations let $N$ tend
+to infinity. This proves the assertion. In particular at $H=174$
+arbitrarily many shifts cannot evade the 37-coordinate obstruction
+merely by imposing exact vanishing of all far-pair erasures.

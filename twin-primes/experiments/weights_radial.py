@@ -73,7 +73,7 @@ def whitening(G, tol, enabled):
 
 class Radial:
     def __init__(self,n=1024,k=37,degree=6,shape=.12,tol=1.e-8,
-                 mode="free",R=.2758746934):
+                 mode="free",R=.2758746934,constant=.10636,slope=177.25):
         self.n,self.k,self.R = n,k,R
         sigs = [p for i in range(degree+1) for p in parts(i)]
         self.sigs = sigs
@@ -82,7 +82,7 @@ class Radial:
         self.caps = caps
         z,w = np.polynomial.legendre.leggauss(6)
         t = (np.arange(n)[:,None] + (1+z)*.5)/n
-        g = .10636/(1+t/100)+.89364/(1+177.25*t)
+        g = constant/(1+t/100)+(1-constant)/(1+slope*t)
         v = t/(shape+t) if shape else t
         h = R/n
         Z = np.sum(g*g @ w)*h/2

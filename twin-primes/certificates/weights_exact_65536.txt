@@ -1,0 +1,10 @@
+N 65536 theta 531/1000 floor(10^12 score) 997959790059 over_one False
+N 65536 theta 1063/2000 floor(10^12 score) 999164231509 over_one False
+N 65536 theta 133/250 floor(10^12 score) 1000287472896 over_one True
+N 65536 theta 2129/4000 floor(10^12 score) 1000817126846 over_one True
+N 65536 theta 213/400 floor(10^12 score) 1001332485607 over_one True
+N 65536 theta 2131/4000 floor(10^12 score) 1001826264812 over_one True
+N 65536 theta 533/1000 floor(10^12 score) 1002300013408 over_one True
+N 65536 theta 1067/2000 floor(10^12 score) 1003190154675 over_one True
+N 65536 theta 10673/20000 floor(10^12 score) 1003450835244 over_one True
+N 65536 theta 267/500 floor(10^12 score) 1004020551954 over_one True
