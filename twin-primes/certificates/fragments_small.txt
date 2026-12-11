@@ -1,0 +1,38 @@
+N 65536 requested fragment cap 11/100 actual cap 360443741/3276800000 last cell weight 463 denominator 4096
+N 65536 threshold 21/40 layers 2865 radius 28339/100000 max test 127/500
+floor(10^12 score) 982124885790
+N 65536 threshold 1321/2500 layers 2773 radius 28339/100000 max test 257/1000
+floor(10^12 score) 990438822631
+N 65536 threshold 53167/100000 layers 2549 radius 28339/100000 max test 2593/10000
+floor(10^12 score) 997086280053
+N 65536 threshold 133/250 layers 2519 radius 28339/100000 max test 519/2000
+floor(10^12 score) 997684727200
+N 65536 threshold 213/400 layers 2518 radius 28339/100000 max test 13/50
+floor(10^12 score) 998574430780
+N 65536 threshold 533/1000 layers 2472 radius 28339/100000 max test 2603/10000
+floor(10^12 score) 999435850447
+N 65536 threshold 667/1250 layers 2449 radius 28339/100000 max test 163/625
+floor(10^12 score) 1000424268402
+N 65536 threshold 10673/20000 layers 2437 radius 28339/100000 max test 163/625
+floor(10^12 score) 1000508443177
+N 65536 threshold 267/500 layers 2426 radius 28339/100000 max test 2611/10000
+floor(10^12 score) 1001068641785
+N 65536 requested fragment cap 23/200 actual cap 376823683/3276800000 last cell weight 569 denominator 4096
+N 65536 threshold 21/40 layers 2865 radius 28339/100000 max test 127/500
+floor(10^12 score) 982778927170
+N 65536 threshold 1321/2500 layers 2773 radius 28339/100000 max test 257/1000
+floor(10^12 score) 991130754847
+N 65536 threshold 53167/100000 layers 2549 radius 28339/100000 max test 2593/10000
+floor(10^12 score) 997812110406
+N 65536 threshold 133/250 layers 2519 radius 28339/100000 max test 519/2000
+floor(10^12 score) 998413774008
+N 65536 threshold 213/400 layers 2518 radius 28339/100000 max test 13/50
+floor(10^12 score) 999308262920
+N 65536 threshold 533/1000 layers 2472 radius 28339/100000 max test 2603/10000
+floor(10^12 score) 1000174420972
+N 65536 threshold 667/1250 layers 2449 radius 28339/100000 max test 163/625
+floor(10^12 score) 1001168326383
+N 65536 threshold 10673/20000 layers 2437 radius 28339/100000 max test 163/625
+floor(10^12 score) 1001252979580
+N 65536 threshold 267/500 layers 2426 radius 28339/100000 max test 2611/10000
+floor(10^12 score) 1001816329324

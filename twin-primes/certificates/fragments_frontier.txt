@@ -1,0 +1,25 @@
+N 65536 upper cutoff 13/100 lower cutoff 99429/1000000
+inner cap activation 4719/20000 outer level 1/2 inner level 667/1250 blocks 947 floor(10^12 score) 979719377893
+inner cap activation 4719/20000 outer level 21/40 inner level 667/1250 blocks 1243 floor(10^12 score) 994639330224
+inner cap activation 4719/20000 outer level 1321/2500 inner level 667/1250 blocks 1347 floor(10^12 score) 996882169464
+inner cap activation 4719/20000 outer level 53/100 inner level 667/1250 blocks 1418 floor(10^12 score) 997993612823
+inner cap activation 4719/20000 outer level 531/1000 inner level 667/1250 blocks 1478 floor(10^12 score) 998716247968
+inner cap activation 4719/20000 outer level 133/250 inner level 667/1250 blocks 1563 floor(10^12 score) 999472825201
+inner cap activation 4719/20000 outer level 533/1000 inner level 667/1250 blocks 1711 floor(10^12 score) 1000291953212
+inner cap activation 4719/20000 outer level 667/1250 inner level 667/1250 blocks 2033 floor(10^12 score) 1000845407715
+inner cap activation 301/1250 outer level 1/2 inner level 667/1250 blocks 947 floor(10^12 score) 980089542404
+inner cap activation 301/1250 outer level 21/40 inner level 667/1250 blocks 1243 floor(10^12 score) 995040982163
+inner cap activation 301/1250 outer level 1321/2500 inner level 667/1250 blocks 1347 floor(10^12 score) 997283821402
+inner cap activation 301/1250 outer level 53/100 inner level 667/1250 blocks 1418 floor(10^12 score) 998395264762
+inner cap activation 301/1250 outer level 531/1000 inner level 667/1250 blocks 1478 floor(10^12 score) 999117899906
+inner cap activation 301/1250 outer level 133/250 inner level 667/1250 blocks 1563 floor(10^12 score) 999874477140
+inner cap activation 301/1250 outer level 533/1000 inner level 667/1250 blocks 1711 floor(10^12 score) 1000693605151
+inner cap activation 301/1250 outer level 667/1250 inner level 667/1250 blocks 2033 floor(10^12 score) 1001247059654
+inner cap activation 259/1000 outer level 1/2 inner level 667/1250 blocks 945 floor(10^12 score) 981279233550
+inner cap activation 259/1000 outer level 21/40 inner level 667/1250 blocks 1241 floor(10^12 score) 996147967054
+inner cap activation 259/1000 outer level 1321/2500 inner level 667/1250 blocks 1345 floor(10^12 score) 998412398566
+inner cap activation 259/1000 outer level 53/100 inner level 667/1250 blocks 1417 floor(10^12 score) 999536416885
+inner cap activation 259/1000 outer level 531/1000 inner level 667/1250 blocks 1477 floor(10^12 score) 1000267919150
+inner cap activation 259/1000 outer level 133/250 inner level 667/1250 blocks 1562 floor(10^12 score) 1001034377691
+inner cap activation 259/1000 outer level 533/1000 inner level 667/1250 blocks 1710 floor(10^12 score) 1001864919308
+inner cap activation 259/1000 outer level 667/1250 inner level 667/1250 blocks 2033 floor(10^12 score) 1002426557059

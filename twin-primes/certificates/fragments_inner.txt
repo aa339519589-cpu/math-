@@ -1,0 +1,37 @@
+N 65536 outer cap 851955357/6553600000 inner cap 651598627/6553600000
+breakpoint 4719/20000
+floor(10^12 removed test energy before layer discounts) 1822370797
+N 65536 threshold 213/400 layers 2287 radius 28339/100000 max test 259/1000
+floor(10^12 score) 999059485199
+N 65536 threshold 533/1000 layers 2171 radius 28339/100000 max test 259/1000
+floor(10^12 score) 999896936175
+N 65536 threshold 667/1250 layers 2033 radius 28339/100000 max test 259/1000
+floor(10^12 score) 1000845407715
+N 65536 threshold 10673/20000 layers 2021 radius 28339/100000 max test 259/1000
+floor(10^12 score) 1000925338930
+N 65536 threshold 667/1250 layers 2449 radius 28339/100000 max test 163/625
+floor(10^12 score) 1000892481572
+breakpoint 301/1250
+floor(10^12 removed test energy before layer discounts) 1420718859
+N 65536 threshold 213/400 layers 2287 radius 28339/100000 max test 259/1000
+floor(10^12 score) 999461137137
+N 65536 threshold 533/1000 layers 2171 radius 28339/100000 max test 259/1000
+floor(10^12 score) 1000298588114
+N 65536 threshold 667/1250 layers 2033 radius 28339/100000 max test 259/1000
+floor(10^12 score) 1001247059653
+N 65536 threshold 10673/20000 layers 2021 radius 28339/100000 max test 259/1000
+floor(10^12 score) 1001326990868
+N 65536 threshold 667/1250 layers 2449 radius 28339/100000 max test 163/625
+floor(10^12 score) 1001294133510
+breakpoint 249/1000
+floor(10^12 removed test energy before layer discounts) 744215290
+N 65536 threshold 213/400 layers 2287 radius 28339/100000 max test 259/1000
+floor(10^12 score) 1000137640706
+N 65536 threshold 533/1000 layers 2171 radius 28339/100000 max test 259/1000
+floor(10^12 score) 1000975091682
+N 65536 threshold 667/1250 layers 2033 radius 28339/100000 max test 259/1000
+floor(10^12 score) 1001923563222
+N 65536 threshold 10673/20000 layers 2021 radius 28339/100000 max test 259/1000
+floor(10^12 score) 1002003494437
+N 65536 threshold 667/1250 layers 2449 radius 28339/100000 max test 163/625
+floor(10^12 score) 1001970637079
