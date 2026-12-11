@@ -1,0 +1,16 @@
+coordinate cap 3/20 bins kept 34688
+N 65536 threshold 213/400 layers 2518 radius 28339/100000 max test 13/50
+floor(10^12 score) 999322285485
+N 65536 threshold 533/1000 layers 2472 radius 28339/100000 max test 2603/10000
+floor(10^12 score) 1000185420920
+N 65536 threshold 1067/2000 layers 2449 radius 28339/100000 max test 2607/10000
+floor(10^12 score) 1001013465660
+N 65536 threshold 10673/20000 layers 2437 radius 28339/100000 max test 163/625
+floor(10^12 score) 1001260119474
+coordinate cap 7/50 bins kept 64752
+N 131072 threshold 53167/100000 layers 5097 radius 28339/100000 max test 2593/10000
+floor(10^12 score) 996183940736
+N 131072 threshold 10673/20000 layers 4875 radius 28339/100000 max test 163/625
+floor(10^12 score) 999539513886
+N 131072 threshold 267/500 layers 4852 radius 28339/100000 max test 2611/10000
+floor(10^12 score) 1000089019955

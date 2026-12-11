@@ -14,13 +14,16 @@ M = 10**6
 z = F(49999,100000)-X
 
 
-def trial(N):
+def trial(N, keep=None):
     data=json.loads(Path("certificates/weights_exact_trial.json").read_text())
     coef=data["coefficients"]
     ds=[F(a,M) for a in data["prices"]]
     assert len(coef)==1025 and len(ds)==16 and 0<ds[0]<=ds[-1]<1 and ds==sorted(ds)
     # Integer envelope and angular variable, with t=(j+1/2)/N.
     G=[2*N*M//(2*N+178*(2*j+1)) for j in range(N)]
+    if keep is not None:
+        assert 0 < keep <= N
+        G[keep:] = [0]*(N-keep)
     Z=[50*(2*j+1)*M//(82*N+50*(2*j+1)) for j in range(N)]
     out=[]
     for r in range(N):
@@ -33,8 +36,8 @@ def trial(N):
     return ds,G,Z,list(zip(*out))
 
 
-def energies(N):
-    ds,G,Z,c=trial(N)
+def energies(N, keep=None):
+    ds,G,Z,c=trial(N, keep)
     A={p:P([g*g*t**p for g,t in zip(G,Z)]) for p in (0,2,3,4,5,6)}
     small={p:P([g*t**p for g,t in zip(G,Z)]) for p in (0,2,3)}
     def cross(u,v):

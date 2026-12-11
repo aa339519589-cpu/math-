@@ -30,3 +30,20 @@ lake build ProofWork
 所有自编 Lean 模块由 [ProofWork.lean](ProofWork.lean) 导入。有限恒等式、若干充分条件、装箱引理和分层不等式在内核中检查。书面解析推导、外部定理及数值证书的验证范围见各篇文稿。特别地，**168 是有条件的间隙上界**。文稿中 176 是外部预印本的主张。
 
 复算程序位于 [experiments](experiments/)，输出及冻结系数位于 [certificates](certificates/)。均以本目录为运行目录。使用 Python 3.12，整数多项式卷积使用 python-flint 0.9.0。浮点寻优和整数证书重放分别给出，重放不需要重新寻优。
+
+## 2026-12-11 的可复查结论
+
+- **原猜想仍未解决。** [调角法的 Lean 证明](ProofWork/Angular.lean) 验证了计数恒等式及由两项同时成立的估计推出孪生素数无穷多的逻辑。文稿中取 $d=134/25$、$c=271/500$。[解析推导](notes/angular-transfer.md) 给出有限孪生假设下的必要偏差下界，尚缺与之冲突的上界。解析部分没有形式化。
+- **间隙 168 的条件推导。** [细分层](notes/eh.md#finer-layers-lower-the-required-exponent-to-053167) 只用一个固定的 EH 指数 0.53167。也给出 [指定模数和剩余类的充分假设](notes/restricted.md)，以及两种只涉及光滑模数的 MPZ 条件。均未无条件证出。[整数结果](certificates/fine.txt) 为 1.000011214410 的下界。[独立模运算](certificates/fine-mod.txt) 在一个素数模数下与全部 131072 个消去质量和普通质量一致。
+- 工程构建日志中 [18 项公理检查](certificates/lean-axioms.txt) 只列出 propext、Classical.choice、Quot.sound。该清单反映本工程的有限命题和带前提的推论，不证明其前提。
+
+在本目录可执行以下重放命令。整数计算使用 python-flint 0.9.0，独立模运算另需 g++。三条权函数重放命令各自重新计算整数卷积。
+
+~~~sh
+lake build ProofWork
+python3 experiments/angular_transfer.py
+python3 experiments/fine.py
+python3 experiments/weights_mod.py 131072
+python3 experiments/smooth.py
+python3 experiments/tuples_check.py
+~~~

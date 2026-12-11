@@ -1,0 +1,2 @@
+N = 131072 prime = 998244353 I mod prime = 868718505
+all 131072 unscaled erasure energies agree modulo the prime

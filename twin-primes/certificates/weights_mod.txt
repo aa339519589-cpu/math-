@@ -1,0 +1,2 @@
+N = 65536 prime = 998244353 I mod prime = 814587385
+all 65536 unscaled erasure energies agree modulo the prime

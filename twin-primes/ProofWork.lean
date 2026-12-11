@@ -1,6 +1,7 @@
 import ProofWork.Sieve
 import ProofWork.Incidence
 import ProofWork.Cubic
+import ProofWork.Angular
 import ProofWork.Parity
 import ProofWork.Weights
 import ProofWork.WeightLayers
