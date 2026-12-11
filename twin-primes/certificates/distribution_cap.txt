@@ -1,0 +1,10 @@
+Integer scores from separate runs with N=131072, threshold 53167/100000,
+5097 layers, radius 28339/100000 and maximum test radius 2593/10000.
+Replay all cases with python3 experiments/distribution_cap.py.
+
+cap     bins     exact upper endpoint       floor(10^12 score)
+0.2165  100134   1418848713/6553600000      1000010657098
+0.2100   97128    344063799/1638400000      1000008893956
+0.2050   94815    537392457/2621440000      1000005337685
+0.1950   90190    255589441/1310720000       999983566216
+0.1900   87877    2490346303/13107200000     999957879208

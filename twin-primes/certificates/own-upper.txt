@@ -1,0 +1,11 @@
+selected boxes 1317940
+model >= 0.0521325
+baseline rough upper <= 3.3673271
+savings >= 0.0428080
+new rough upper <= 3.3245191
+angular discrepancy upper <= 1.7497568
+model separating moment at exponent 1/3 >= 0.5114476
+f5 normalized >= 5.6046902 F5 normalized <= 5.6243666
+own unsigned transfer interval 0.2199840 0.2611506
+own composite moment unconditional >= -1.5297728
+sufficient limsup threshold (strict) -0.9190594

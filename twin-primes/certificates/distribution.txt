@@ -1,0 +1,7 @@
+boxes 600
+q1 cap slack 1/50000
+q2 lower 281/100000
+q2 upper 47/100000
+q3 lower 11/25000
+q3 upper 7/25000
+Pascadi 2611.34917 fixed-residue short-exponent ceiling at 0.53167 18037/46800000
