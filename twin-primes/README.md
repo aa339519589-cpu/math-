@@ -21,11 +21,11 @@ lake build ProofWork
 
 | 方向 | 推导与证书 | 尚缺的关键步骤 |
 |---|---|---|
-| 直接研究孪生素数 | [立方单位根相位](notes/cubic-review.md) · [调角法](notes/angular.md) · [变分布水平](notes/angular-transfer.md) | 证明指定相位在平移素数上的单侧上界 |
-| 反向分析 | [有限孪生的推论](notes/reverse.md) · [奇偶性判据](notes/parity.md) · [替代权模型](notes/parity-model.md) | 控制保留大素因子的带符号相关 |
+| 直接研究孪生素数 | [三次单位根相位](notes/cubic-review.md) · [调角法](notes/angular.md) · [变分布水平](notes/angular-transfer.md) | 证明指定相位在平移素数上的单侧上界 |
+| 反向分析 | [有限孪生的推论](notes/reverse.md) · [奇偶性判据](notes/parity.md) · [替代权模型](notes/parity-model.md) · [不含间距 2 的集合模型](notes/exclusion.md) | 控制保留大素因子的带符号相关 |
 | 解析数论 | [Liouville 与换筛](notes/lean-sieve.md) · [转移推导审查](notes/transfer-review.md) · [文献和 Type II 窗口](notes/frontier.md) · [上段窗口](notes/upper_windows.md) | 补齐完整素数指标所需的分布估计 |
 | 间隙与元组 | [最少远距离配对](notes/tuples.md) · [共享辅助权](notes/shared-edges.md) · [匹配限制](notes/matching.md) | 将代价的下降转化为越过筛法阈值的净收益 |
-| 37 个位移 | [分层估计](notes/weights.md) · [整数卷积](notes/weights-exact.md) · [有条件推导](notes/eh.md) | 本文采用的全模数 EH 输入未经证明 |
+| 37 个位移 | [分层估计](notes/weights.md) · [整数卷积](notes/weights-exact.md) · [有条件推导](notes/eh.md) | 所用的分布输入均未证明 |
 
 所有自编 Lean 模块由 [ProofWork.lean](ProofWork.lean) 导入。有限恒等式、若干充分条件、装箱引理和分层不等式在内核中检查。书面解析推导、外部定理及数值证书的验证范围见各篇文稿。特别地，**168 是有条件的间隙上界**。文稿中 176 是外部预印本的主张。
 
